@@ -825,7 +825,7 @@
      нотного стана. */
   .octave-selector.octave-row.invisible{ visibility: hidden; pointer-events: none; }
 
-  /* ===== БОЛЬШАЯ КЛАВИАТУРА ПИАНИНО (B1–D6, диапазон ответов C2–C6) =====
+  /* ===== БОЛЬШАЯ КЛАВИАТУРА ПИАНИНО (G1–E6) =====
      Ширина и центрирование контейнера пересчитываются в JS (buildBigPiano),
      чтобы вместить 2 доп. клавиши по краям без изменения размера остальных. */
   .big-piano{
@@ -1914,11 +1914,11 @@
     <div class="settings-box">
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
         <input type="checkbox" id="showOctaveToggle">
-        <span data-i18n="chk_show_octave">Указывать октаву в ответе (C2–C6)</span>
+        <span data-i18n="chk_show_octave">Указывать октаву в ответе (G1–E6)</span>
       </label>
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:8px;">
         <input type="checkbox" id="showPianoToggle">
-        <span data-i18n="chk_show_piano">Отображать клавиатуру пианино (C2–C6)</span>
+        <span data-i18n="chk_show_piano">Отображать клавиатуру пианино (G1–E6)</span>
       </label>
     </div>
   </div>
@@ -1934,7 +1934,7 @@
   </div>
 
   <div class="settings-block">
-    <h3 data-i18n="h_piano_colors">Цвета для клавиатуры пианино (C2–C6)</h3>
+    <h3 data-i18n="h_piano_colors">Цвета для клавиатуры пианино (G1–E6)</h3>
     <div class="settings-box">
       <div class="range-field"><label style="width:110px" data-i18n="lbl_white_keys">Белые клавиши</label><input type="color" id="pianoWhiteColorInput"></div>
       <div class="range-field"><label style="width:110px" data-i18n="lbl_black_keys">Чёрные клавиши</label><input type="color" id="pianoBlackColorInput"></div>
@@ -2582,7 +2582,7 @@
       "<b>Ноты</b><br>" +
       "A B C D E F G — ответ нотой (в русской раскладке — те же клавиши)<br>" +
       "Shift + буква — диез<br>" +
-      "Буква, затем цифра 2–6 — нота с октавой (если включено «Указывать октаву в ответе»)<br>" +
+      "Буква, затем цифра 1–6 — нота с октавой (если включено «Указывать октаву в ответе»)<br>" +
       "R / К (удерживать) — подсказка<br>" +
       "T / Е — закрепить / открепить подсказку<br>" +
       "Z / Я (удерживать) — названия линеек стана<br><br>" +
@@ -2606,7 +2606,7 @@
       "<b>Notes</b><br>" +
       "A B C D E F G — answer with a note<br>" +
       "Shift + letter — sharp<br>" +
-      "Letter, then digit 2–6 — note with octave (if “Specify octave in answer” is on)<br>" +
+      "Letter, then digit 1–6 — note with octave (if “Specify octave in answer” is on)<br>" +
       "R (hold) — hint<br>" +
       "T — pin / unpin hint<br>" +
       "Z (hold) — staff line names<br><br>" +
@@ -2630,7 +2630,7 @@
       "<b>音符</b><br>" +
       "A B C D E F G — 用音符作答<br>" +
       "Shift + 字母 — 升号<br>" +
-      "字母，然后数字 2–6 — 带八度的音符（开启“答案中指定八度”时）<br>" +
+      "字母，然后数字 1–6 — 带八度的音符（开启“答案中指定八度”时）<br>" +
       "R（按住）— 提示<br>" +
       "T — 固定 / 取消固定提示<br>" +
       "Z（按住）— 谱线名称<br><br>" +
@@ -3001,8 +3001,8 @@
   }
   applySegmentedUI();
 
-  // ---- селектор октавы (2..6), общий для всех режимов диезов/бемолей ----
-  for(let oct = 2; oct <= 6; oct++){
+  // ---- селектор октавы (1..6), общий для всех режимов диезов/бемолей ----
+  for(let oct = 1; oct <= 6; oct++){
     const b = document.createElement("button");
     b.className = "octave-btn" + (oct === selectedOctave ? " active" : "");
     b.textContent = oct;
@@ -3183,11 +3183,11 @@
   // B#/E# и Cb/Fb не имеют отдельной чёрной клавиши (полутон между B-C и E-F и так
   // натуральный) — они энгармонически равны соседней натуральной ноте. Такую ноту можно
   // генерировать только если эта соседняя натуральная нота реально есть на большой клавиатуре
-  // (диапазон B1–D6, см. buildBigPiano): иначе нажать нужную клавишу физически невозможно.
+  // (диапазон G1–E6, см. buildBigPiano): иначе нажать нужную клавишу физически невозможно.
   function hasNaturalPianoKey(letter, octave){
     if(octave >= 2 && octave <= 5) return true; // весь диапазон C2..B5 — все натуральные есть
-    if(octave === 1) return letter === "B";      // снизу добавлена только B1
-    if(octave === 6) return letter === "C" || letter === "D"; // сверху добавлены только C6 и D6
+    if(octave === 1) return letter === "G" || letter === "A" || letter === "B"; // снизу G1, A1, B1
+    if(octave === 6) return letter === "C" || letter === "D" || letter === "E"; // сверху C6, D6, E6
     return false;
   }
   function isAllowed(letter, accidental, octave){
@@ -3500,12 +3500,12 @@
     midi_connected_prefix: { ru: "подключено: ", en: "connected: ", zh: "已连接：" },
     midi_connect_failed: { ru: "не удалось подключиться", en: "failed to connect", zh: "连接失败" },
     h_accuracy: { ru: "Точность ответа", en: "Answer accuracy", zh: "答案精确度" },
-    chk_show_octave: { ru: "Указывать октаву в ответе (C2–C6)", en: "Require octave in the answer (C2–C6)", zh: "答案中指定八度（C2–C6）" },
+    chk_show_octave: { ru: "Указывать октаву в ответе (G1–E6)", en: "Require octave in the answer (G1–E6)", zh: "答案中指定八度（G1–E6）" },
     chk_show_piano_scale: { ru: "Отображать клавиатуру пианино", en: "Show piano keyboard", zh: "显示钢琴键盘" },
-    chk_show_piano: { ru: "Отображать клавиатуру пианино (C2–C6)", en: "Show piano keyboard (C2–C6)", zh: "显示钢琴键盘（C2–C6）" },
+    chk_show_piano: { ru: "Отображать клавиатуру пианино (G1–E6)", en: "Show piano keyboard (G1–E6)", zh: "显示钢琴键盘（G1–E6）" },
     h_durations_appearance: { ru: "Длительности (внешний вид ноты)", en: "Durations (note appearance)", zh: "时值（音符外观）" },
     chk_draw_durations: { ru: "Рисовать ноты разными длительностями", en: "Draw notes with different durations", zh: "以不同时值绘制音符" },
-    h_piano_colors: { ru: "Цвета для клавиатуры пианино (C2–C6)", en: "Piano keyboard colors (C2–C6)", zh: "钢琴键盘颜色（C2–C6）" },
+    h_piano_colors: { ru: "Цвета для клавиатуры пианино (G1–E6)", en: "Piano keyboard colors (G1–E6)", zh: "钢琴键盘颜色（G1–E6）" },
     lbl_white_keys: { ru: "Белые клавиши", en: "White keys", zh: "白键" },
     lbl_black_keys: { ru: "Чёрные клавиши", en: "Black keys", zh: "黑键" },
     h_hint_colors: { ru: "Размер подсказки (R / К, закрепить — T / е)", en: "Hint size (R, pin — T)", zh: "提示大小（R键，固定—T键）" },
@@ -3716,6 +3716,10 @@
     });
     if(typeof setErrorsWindowLevel === "function" && window.__lastErrorsLevel){
       setErrorsWindowLevel(window.__lastErrorsLevel);
+    } else {
+      // уровень окна ошибок ещё не выставлялся (запуск на "Нотах") — заголовок "Нот" на текущем языке
+      const et = document.getElementById("errorsTitle");
+      if(et && I18N.errors_title_notes) et.textContent = t("errors_title_notes");
     }
   }
   window.__applyUiLang = applyUiLang;
@@ -3798,7 +3802,7 @@
   // ---- история ошибок: таблица "буква × октава" ----
   // Столбцы: "без" (октава не отображалась/не выбрана в настройках) + номера октав,
   // встретившихся в данных (обычно 2–6, но если появятся другие — колонка добавится сама).
-  const ERR_BASE_COLS = ["без", "2", "3", "4", "5", "6"];
+  const ERR_BASE_COLS = ["без", "1", "2", "3", "4", "5", "6"];
   function colDisplayLabel(c){ return c === "без" ? t("col_none") : c; }
   function renderErrorHistory(){
     // rows[clef] = Map(noteLabel -> Map(col -> count))
@@ -3888,6 +3892,7 @@
     renderStats();
   }
   renderStats();
+  window.__i18nRefresh.push(() => { renderStats(); renderErrorHistory(); });
 
   function logError(clef, letter, accidental, octave){
     // диез теперь учитывается отдельно от натуральной ноты (напр. "C" и "C♯" — разные строки);
@@ -3895,7 +3900,7 @@
     // прижатый к диапазону 2..6 (крайние ноты за пределами диапазона попадают в ближайший столбец)
     let col = "без";
     if(settings.showOctave){
-      const clamped = Math.max(2, Math.min(6, octave));
+      const clamped = Math.max(1, Math.min(6, octave));
       col = String(clamped);
     }
     const key = clef + "-" + letter + "-" + (accidental || "") + "-" + col;
@@ -4794,7 +4799,7 @@
       el.clefBass.style.display = "";
       setTrebleClefBox(40, -33, 32, 90);
       el.staffLinesTreble.style.display = "";
-      el.middleCLedger.style.display = "";
+      el.middleCLedger.style.display = "none"; // линейка C4 рисуется только под самой нотой C4 (ниже, в цикле линеек)
       buildStaffHint([
         { y: 36, letter: "E4" }, { y: 22, letter: "G4" }, { y: 8, letter: "B4" },
         { y: -6, letter: "D5" }, { y: -20, letter: "F5" },
@@ -4832,8 +4837,9 @@
       else if(n.step > 8){ for(let s = 10; s <= n.step + (n.step % 2); s += 2) steps.push(s); }
       steps.forEach(s => {
         if(grand){
-          if(current.clef === "bass" && s === 10) return; // уже показано как постоянная средняя линия
-          if(current.clef === "treble" && s === -2) return;
+          // линия C4 между станами — только у самой ноты C4
+          if(current.clef === "bass" && s === 10 && n.step !== 10) return;
+          if(current.clef === "treble" && s === -2 && n.step !== -2) return;
         }
         const key = s + "|" + p.x;
         if(ledgerSeen.has(key)) return;
@@ -5067,7 +5073,8 @@
 
   // ===== БОЛЬШАЯ КЛАВИАТУРА ПИАНИНО (C2–C6) =====
   function absolutePitch(letter, accidental, octave){
-    const accVal = accidental === "sharp" ? 1 : accidental === "flat" ? -1 : 0;
+    const accVal = accidental === "sharp" ? 1 : accidental === "flat" ? -1
+                 : accidental === "doubleSharp" ? 2 : accidental === "doubleFlat" ? -2 : 0;
     return BASE_SEMITONE[letter] + accVal + 12 * octave;
   }
   function findBigPianoKey(letter, accidental, octave){
@@ -5111,20 +5118,26 @@
         whites.push({ letter, oct });
       });
     }
-    // Основной диапазон C2–C6 (без изменений). По краям добавляем по одной белой
-    // клавише — B1 слева и D6 справа (чтобы у C6 появился диез C6#) — сохраняя
-    // ширину остальных клавиш прежней (см. PIANO_CORE_COUNT/масштабирование контейнера ниже).
+    // Основной диапазон C2–C6. По краям добавлены клавиши G1, A1, B1 слева и D6, E6 справа —
+    // чтобы на пианино были все ноты, которые выпадают при +3 добавочных линейках
+    // (снизу до A♭1, сверху до E6). Ширина остальных клавиш прежняя
+    // (см. PIANO_CORE_COUNT/масштабирование контейнера ниже).
     const PIANO_CORE_COUNT = whites.length; // 29 — ширина клавиш считается от этого числа
-    whites.unshift({ letter: "B", oct: 1 });
-    whites.push({ letter: "D", oct: 6 });
+    whites.unshift({ letter: "G", oct: 1 }, { letter: "A", oct: 1 }, { letter: "B", oct: 1 });
+    whites.push({ letter: "D", oct: 6 }, { letter: "E", oct: 6 });
     const n = whites.length;
     const wPct = 100 / n;
-    // Контейнер расширяем ровно на 2 "клавиши", чтобы физический размер каждой
+    // Контейнер расширяем ровно на добавленные "клавиши", чтобы физический размер каждой
     // клавиши (в px) остался таким же, как при 29 клавишах на всю ширину --staff-width.
     const scale = n / PIANO_CORE_COUNT;
-    el.bigPiano.style.width = (scale * 100) + "%";
+    // Ширина — как у клавиш при 29 основных на ширину стана, но не шире экрана
+    // (на узких экранах пианино целиком помещается, клавиши чуть уже).
+    el.bigPiano.style.width = "100%";
     el.bigPiano.style.maxWidth = `calc(var(--staff-width, 640px) * ${scale})`;
-    el.bigPiano.style.marginLeft = `calc(var(--staff-width, 640px) * ${(1 - scale) / 2})`;
+    // Слева добавлено на одну клавишу больше, чем справа, — сдвигаем пианино влево,
+    // чтобы основной диапазон C2–C6 стоял там же, где и раньше. Если места мало,
+    // сдвиг уменьшается, чтобы левый край не уходил за экран.
+    el.bigPiano.style.marginLeft = `calc(-1 * max(0px, min(var(--staff-width, 640px) * ${2 / PIANO_CORE_COUNT}, 100% - var(--staff-width, 640px) * ${scale})))`;
     whites.forEach((w, i) => {
       const btn = document.createElement("button");
       btn.className = "white-key key";
@@ -5342,6 +5355,14 @@
 
   function finishQuestion(){
     setTimeout(() => {
+      // пока шла пауза, пользователь ушёл на другую вкладку — её стан не трогаем,
+      // новый вопрос "Нот" появится при возвращении на "Ноты"
+      if(settings.activeLevel !== "notes"){
+        selectedLetters = new Map();
+        selectedInfo = new Map();
+        window.__notesPendingNext = true;
+        return;
+      }
       document.querySelectorAll(".note-btn, .piano-sharp, .big-piano .key").forEach(b => {
         b.classList.remove("correct-flash", "incorrect-flash", "selected");
       });
@@ -5432,8 +5453,8 @@
         else { for(let s = 10; s <= p.note.step + (p.note.step % 2); s += 2) steps.push(s); }
         steps.forEach(s => {
           if(grand){
-            if(dataClef === "bass" && s === 10) return;
-            if(dataClef === "treble" && s === -2) return;
+            if(dataClef === "bass" && s === 10 && p.note.step !== 10) return;
+            if(dataClef === "treble" && s === -2 && p.note.step !== -2) return;
           }
           const key = s + "|" + p.x;
           if(ledgerSeen.has(key)) return;
@@ -5532,7 +5553,7 @@
   }
 
   // ---- последовательный ввод "буква -> цифра октавы" (если включено "Указывать октаву в ответе") ----
-  // Нажал букву -> ждём цифру 2-6. Если пришла цифра - отвечаем буквой+октавой.
+  // Нажал букву -> ждём цифру 1-6. Если пришла цифра - отвечаем буквой+октавой.
   // Если после буквы нажали ещё одну букву - предыдущее ожидание сбрасывается.
   // Если пришло НЕСКОЛЬКО цифр подряд - учитывается только первая (дальнейшие игнорируются, пока не придёт новая буква).
   let pendingLetterAnswer = null; // { letter, accidental }
@@ -5631,8 +5652,8 @@
       return;
     }
 
-    // цифра октавы (2-6), пришедшая после буквы
-    if(settings.showOctave && pendingLetterAnswer && /^[2-6]$/.test(e.key)){
+    // цифра октавы (1-6), пришедшая после буквы
+    if(settings.showOctave && pendingLetterAnswer && /^[1-6]$/.test(e.key)){
       const { letter, accidental } = pendingLetterAnswer;
       clearPendingLetter();
       answerLetter(letter, accidental, Number(e.key));
@@ -5880,8 +5901,13 @@
     // "Ноты" — поэтому отступ считается по высоте рабочей области именно уровня
     // "Ноты" (window.__notesRefHeight), а не по высоте текущего активного уровня,
     // которая отличается (Ноты/Лады/Ритм имеют разную высоту контента).
-    const currentHeight = ws.getBoundingClientRect().height;
+    let currentHeight = ws.getBoundingClientRect().height;
     if(typeof settings !== "undefined" && (settings.activeLevel === "notes" || !settings.activeLevel)){
+      // ПК: с пианино стан стоит там же, где и с кнопками (в верхнем из двух положений) —
+      // высоту берём такую, какая была бы с кнопками вместо пианино
+      if(!document.body.classList.contains("mobile-mode") && settings.showPiano && settings.hideButtons !== "hide"){
+        currentHeight = Math.max(currentHeight, notesHeightWithButtons(ws));
+      }
       window.__notesRefHeight = currentHeight;
     }
     const wsHeight = (window.__notesRefHeight != null) ? window.__notesRefHeight : currentHeight;
@@ -5905,6 +5931,7 @@
     const prevScrollTop = scroller.scrollTop;
 
     docEl.style.setProperty("--body-top-pad", topPad + "px");
+    updateScaleOrigin();
 
     // Если пользователь уже прокрутил страницу вручную (например, увидел кнопки нот/октав
     // ниже экрана после увеличения масштаба), компенсируем скролл на ту же величину, на
@@ -5914,6 +5941,42 @@
     if(delta && prevScrollTop > 0){
       scroller.scrollTop = prevScrollTop + delta;
     }
+  }
+  // Высота рабочей области "Нот", если бы вместо пианино стояли кнопки ответов.
+  // Кнопки на мгновение показываются вместо пианино и сразу возвращаются обратно —
+  // всё в одном кадре, на экране ничего не мелькает.
+  function notesHeightWithButtons(ws){
+    const saved = {
+      gridHidden: el.answersGrid.classList.contains("hidden"),
+      piano: el.pianoAnswers.style.display,
+      oct: el.octaveSelector.style.display,
+      octInv: el.octaveSelector.classList.contains("invisible"),
+      octRow: el.octaveSelector.classList.contains("octave-row"),
+      big: el.bigPiano.style.display
+    };
+    el.bigPiano.style.display = "none";
+    el.octaveSelector.classList.add("octave-row");
+    el.answersGrid.classList.remove("hidden");
+    el.pianoAnswers.style.display = usesPianoLayout() ? "" : "none";
+    el.octaveSelector.style.display = "";
+    el.octaveSelector.classList.toggle("invisible", !settings.showOctave);
+    const h = ws.getBoundingClientRect().height;
+    el.answersGrid.classList.toggle("hidden", saved.gridHidden);
+    el.pianoAnswers.style.display = saved.piano;
+    el.octaveSelector.style.display = saved.oct;
+    el.octaveSelector.classList.toggle("invisible", saved.octInv);
+    el.octaveSelector.classList.toggle("octave-row", saved.octRow);
+    el.bigPiano.style.display = saved.big;
+    return h;
+  }
+  // ПК: масштаб "+/-" увеличивает стан и кнопки из центра экрана во все стороны
+  // (а не только вниз). На телефоне стан и так ставится по центру экрана отдельно.
+  function updateScaleOrigin(){
+    const mc = document.getElementById("mainContent");
+    if(!mc) return;
+    if(document.body.classList.contains("mobile-mode")){ mc.style.transformOrigin = ""; return; }
+    const originY = window.innerHeight / 2 - mc.offsetTop;
+    mc.style.transformOrigin = "50% " + originY.toFixed(1) + "px";
   }
   let bottomAnchorRAF = null;
   function scheduleBottomAnchor(){
@@ -6225,7 +6288,7 @@
         scaleSettings.clef = btn.dataset.value;
         applyScaleClefUI();
         saveScaleSettings();
-        if(window.__scaleLevelActive) scRenderStaff();
+        if(window.__scaleLevelActive) scGenerateQuestion();
       });
     });
 
@@ -6338,7 +6401,10 @@
         const targetPc = ((tonic.pc + semis) % 12 + 12) % 12;
         let diff = targetPc - naturalPc;
         diff = ((diff + 6) % 12 + 12) % 12 - 6;
-        const accidental = diff === 1 ? "sharp" : diff === -1 ? "flat" : null;
+        // ступень, отстоящая от натуральной буквы на 2 полутона, пишется с дубль-диезом /
+        // дубль-бемолем (например, 7-я ступень G♯ мажора — F𝄪, звучит как G)
+        const accidental = diff === 1 ? "sharp" : diff === -1 ? "flat"
+                         : diff === 2 ? "doubleSharp" : diff === -2 ? "doubleFlat" : null;
         arr.push({ letter, octave, accidental, pc: targetPc, step: scStep(letter, octave) });
       }
       return arr;
@@ -6478,11 +6544,44 @@
       const leftPercent = Math.min(100, Math.max(0, scComputeRevealLeftPercent() + (scaleSettings.hintLeft - 50)));
       document.documentElement.style.setProperty("--scale-hint-left", leftPercent + "%");
     }
+    // Дубль-диез рисуется фигурой (крестик с квадратными концами), а не символом шрифта:
+    // символ 𝄪 есть далеко не во всех шрифтах телефонов и компьютеров.
+    function scDoubleSharpShape(cx, cy){
+      const g = ns("g");
+      g.setAttribute("fill", "var(--line-color)");
+      g.setAttribute("stroke", "var(--line-color)");
+      const d = 4.2;
+      [[-d, -d, d, d], [-d, d, d, -d]].forEach(([x1, y1, x2, y2]) => {
+        const l = ns("line");
+        l.setAttribute("x1", cx + x1); l.setAttribute("y1", cy + y1);
+        l.setAttribute("x2", cx + x2); l.setAttribute("y2", cy + y2);
+        l.setAttribute("stroke-width", "1.6");
+        g.appendChild(l);
+      });
+      const sq = 3.4;
+      [[-d, -d], [d, -d], [-d, d], [d, d]].forEach(([dx, dy]) => {
+        const r = ns("rect");
+        r.setAttribute("x", cx + dx - sq / 2); r.setAttribute("y", cy + dy - sq / 2);
+        r.setAttribute("width", sq); r.setAttribute("height", sq);
+        r.setAttribute("stroke", "none");
+        g.appendChild(r);
+      });
+      return g;
+    }
+    // подпись ноты в подсказке R / T с учётом дубль-знаков
+    const SC_DOUBLE_SHARP_HTML = '<svg viewBox="-6 -6 12 12" style="width:.5em;height:.5em;vertical-align:.12em;margin-left:.05em" aria-label="double sharp">'
+      + '<path d="M-4.2-4.2L4.2 4.2M-4.2 4.2L4.2-4.2" stroke="currentColor" stroke-width="1.6"/>'
+      + '<path d="M-5.9-5.9h3.4v3.4h-3.4zM2.5-5.9h3.4v3.4h-3.4zM-5.9 2.5h3.4v3.4h-3.4zM2.5 2.5h3.4v3.4h-3.4z" fill="currentColor"/></svg>';
+    function scNoteLabelHtml(note){
+      if(note.accidental === "doubleSharp") return displayNameFor(note.letter, null) + SC_DOUBLE_SHARP_HTML;
+      if(note.accidental === "doubleFlat")  return displayNameFor(note.letter, null) + ACC_FLAT + ACC_FLAT;
+      return displayNameFor(note.letter, note.accidental);
+    }
     function scRenderReveal(){
       scApplyRevealVars();
       if(!placedHistory.length){ elS.scaleChordReveal.innerHTML = t("msg_no_answers_yet"); return; }
       elS.scaleChordReveal.innerHTML = placedHistory.map(p => {
-        const label = displayNameFor(p.note.letter, p.note.accidental) + (settings.showOctave ? p.note.octave : "");
+        const label = scNoteLabelHtml(p.note) + (settings.showOctave ? p.note.octave : "");
         const cls = p.state === "wrong" ? "bad" : "ok";
         return `<span class="${cls}">${label}</span>`;
       }).join(" ");
@@ -6655,8 +6754,8 @@
         const st = effStep(p.note.step);
         const steps = [];
         if(grand){
-          if(p.note.step >= -3 && p.note.step <= -1){
-            steps.push(10); // B3 / C4 / D4 — общая линия-"мостик" между станами
+          if(p.note.step === -2){
+            steps.push(10); // только нота C4 — линия между станами
           } else if(st < 0){
             for(let s = -2; s >= st - (Math.abs(st) % 2); s -= 2) steps.push(s);
           } else if(st > 20){
@@ -6717,7 +6816,19 @@
         ellipse.setAttribute("transform", `rotate(-18 ${x} ${y})`);
         g.appendChild(ellipse);
 
-        if(p.note.accidental){
+        if(p.note.accidental === "doubleSharp"){
+          g.appendChild(scDoubleSharpShape(x - 17, y));
+        } else if(p.note.accidental === "doubleFlat"){
+          const sign = ns("text");
+          sign.setAttribute("x", x - 33);
+          sign.setAttribute("y", y + 8);
+          sign.setAttribute("font-size", "24");
+          sign.setAttribute("font-family", ACC_FONT_STACK);
+          sign.setAttribute("fill", "var(--line-color)");
+          sign.setAttribute("letter-spacing", "-3");
+          sign.textContent = ACC_FLAT + ACC_FLAT;
+          g.appendChild(sign);
+        } else if(p.note.accidental){
           const sign = ns("text");
           sign.setAttribute("x", x - 24);
           sign.setAttribute("y", y + 8);
@@ -6776,6 +6887,12 @@
         placedHistory.push({ note: expected, state: "correct" });
       }
       scaleCurrent.progress++;
+      // все 8 нот (от тоники до тоники) набраны — сразу следующий вопрос,
+      // без лишнего нажатия для перехода
+      if(scaleCurrent.progress >= scaleCurrent.target.length){
+        scGenerateQuestion();
+        return;
+      }
       scRenderStaff();
       if(scRevealPinned) scRenderReveal();
     }
@@ -7118,6 +7235,9 @@
       refreshDurErrors();
       colorDurationParts(durParts, ok ? "var(--correct-color)" : "var(--wrong-color)");
       setTimeout(() => {
+        // ушли с "Ритм → Одна нота" во время паузы — чужой стан не трогаем
+        // (при возвращении вопрос и так создаётся заново)
+        if(settings.activeLevel !== "durations") return;
         clearDurationFlash();
         durGenerate();
         durRender();
@@ -7410,6 +7530,11 @@
       applyAnswersVisibility();
       if(settings.showPiano) buildBigPiano();
       updateViewBox();
+      if(window.__notesPendingNext){
+        window.__notesPendingNext = false;
+        generateQuestion();
+        awaitingAnswer = true;
+      }
       render();
     }
 
@@ -7909,7 +8034,7 @@
       const pad = el.staffSvg;
       let flowPadEnabled = false;
       // средняя кнопка мыши (колесо) — не тап: пропускаем её дальше, она открывает/закрывает настройки
-      const onFlowTap = ev => { if(ev.button === 1) return; if(flowPadEnabled){ ev.preventDefault(); nrFlowTap(); } };
+      const onFlowTap = ev => { if(ev.button === 1 || ev.button === 2) return; if(flowPadEnabled){ ev.preventDefault(); nrFlowTap(); } };
       pad.addEventListener("pointerdown", onFlowTap);
 
       float.append(feed, warn, row);
@@ -8478,6 +8603,14 @@
       }
     }
     el.settingsPanel.addEventListener("wheel", clampDurationsWheel, { passive:false });
+    // прокрутка пальцем (и перетаскиванием полосы прокрутки) — та же граница
+    el.settingsPanel.addEventListener("scroll", () => {
+      const activeBlock = getDurationsActiveBlock();
+      if(!activeBlock) return;
+      const panel = el.settingsPanel;
+      const over = activeBlock.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
+      if(over < 0) panel.scrollTop = Math.max(0, panel.scrollTop + over);
+    }, { passive:true });
 
   })();
 
