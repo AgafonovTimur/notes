@@ -234,7 +234,7 @@ Has two modes:
 | **Shift + -** | Reset zoom to default (100%) |
 | **A, B, C, D, E, F, G** | Answer with a note (in "Notes" and "Modes"), also works on a Russian ЙЦУКЕН layout |
 | **Shift + note letter** | Answer with a sharp note (e.g., Shift+C = C#) |
-| **Space, then note** | Answer with a flat note (e.g., Space then D = Db) |
+| **Alt + note letter** | Answer with a flat note (e.g., Alt+D = Db) |
 | **2–6** (after a note, if octave input is enabled) | Specify the octave number |
 | **R** | Show the hint (note name) while held |
 | **T** | Pin/unpin the hint on screen |
@@ -388,7 +388,7 @@ These settings aren't exposed in the settings menu — to change them, you need 
 | **Shift + -** | 将缩放重置为默认值（100%） |
 | **A, B, C, D, E, F, G** | 用音符作答（"音符"和"调式"部分），在俄语 ЙЦУКЕН 键盘布局下同样有效 |
 | **Shift + 音符字母** | 用升号音符作答（例如 Shift+C = C#） |
-| **空格，然后音符** | 用降号音符作答（例如空格后按 D = Db） |
+| **Alt + 音符** | 用降音符回答（例如，Alt+D = Db） |
 | **2–6**（在音符之后，若开启了八度输入） | 指定八度编号 |
 | **R** | 按住时显示提示（音符名称） |
 | **T** | 在屏幕上固定/取消固定提示 |
